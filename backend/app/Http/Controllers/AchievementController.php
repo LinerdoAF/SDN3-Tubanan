@@ -16,7 +16,6 @@ class AchievementController extends Controller
     public function store(Request $request)
 {
 
-     dd($request->all()); // ← TAMBAHKAN DI SINI
 
     $validated = $request->validate([
         'title' => 'required|string|max:255',

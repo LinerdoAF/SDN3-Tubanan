@@ -24,7 +24,6 @@ Route::post('/settings', [SettingController::class, 'update']);
 
 Route::apiResource('categories', CategoryController::class);
 
-Route::get('/posts/slug/{slug}', [PostController::class, 'showBySlug']);
 
 Route::get('/categories', function () {
     return Category::all();

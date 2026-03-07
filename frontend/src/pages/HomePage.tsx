@@ -393,45 +393,79 @@ const HomePage = () => {
           </div>
         </section>
 
-      {/* Prestasi */}
-      <section className="py-16">
-        <div className="px-4 mx-auto max-w-7xl sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between mb-8">
-            <h2 className="text-3xl font-bold text-gray-800">Prestasi Terbaru</h2>
-            <Link
-              to="/prestasi"
-              className="font-semibold text-primary-600 hover:text-primary-700"
-            >
-              Lihat Semua →
-            </Link>
-          </div>
-          <div className="grid gap-6 md:grid-cols-3">
-            {achievements.map((achievement) => (
-              <div
-                key={achievement.id}
-                className="p-6 transition-shadow bg-white rounded-lg shadow-md hover:shadow-xl"
-              >
-                <div className="flex items-start space-x-4">
-                  <div className="flex items-center justify-center flex-shrink-0 w-12 h-12 text-yellow-600 bg-yellow-100 rounded-full">
-                    <FiAward size={24} />
-                  </div>
-                  <div className="flex-1">
-                    <h3 className="mb-2 text-lg font-semibold text-gray-800">
-                      {achievement.title}
-                    </h3>
-                    <p className="text-sm text-gray-600 line-clamp-2">
-                      {achievement.description}
-                    </p>
-                    <p className="mt-2 text-sm text-gray-500">
-                      {new Date(achievement.date).toLocaleDateString('id-ID')}
-                    </p>
-                  </div>
-                </div>
+  {/* Prestasi */}
+<section className="py-20 bg-gray-50">
+  <div className="px-4 mx-auto max-w-7xl sm:px-6 lg:px-8">
+
+    {/* Header */}
+    <div className="flex flex-col items-start justify-between mb-12 md:flex-row md:items-center">
+      <div>
+        <h2 className="text-3xl font-bold text-gray-900 md:text-4xl">
+          Prestasi Siswa
+        </h2>
+        <p className="mt-2 text-gray-600">
+          Prestasi membanggakan yang diraih siswa SDN 3 Tubanan
+        </p>
+      </div>
+
+      <Link
+        to="/prestasi"
+        className="mt-4 font-semibold transition text-primary-600 hover:text-primary-700 md:mt-0"
+      >
+        Lihat Semua →
+      </Link>
+    </div>
+
+    {/* List Prestasi */}
+    <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+
+      {achievements.slice(0,6).map((achievement) => (
+        <div
+          key={achievement.id}
+          className="p-6 transition-all duration-300 bg-white border border-gray-100 shadow-sm group rounded-xl hover:shadow-lg hover:border-primary-200"
+        >
+
+          <div className="flex items-start space-x-4">
+
+            {/* Icon */}
+            <div className="flex items-center justify-center w-12 h-12 transition rounded-lg text-primary-600 bg-primary-100 group-hover:bg-primary-500 group-hover:text-white">
+              <FiAward size={22} />
+            </div>
+
+            {/* Content */}
+            <div className="flex-1">
+
+              <h3 className="text-lg font-semibold leading-snug text-gray-800 transition group-hover:text-primary-600">
+                {achievement.title}
+              </h3>
+
+              <p className="mt-1 text-sm text-gray-600">
+                {achievement.competition}
+              </p>
+
+              <div className="flex items-center justify-between mt-3 text-sm text-gray-500">
+
+                <span className="font-medium text-gray-700">
+                  {achievement.student_name}
+                </span>
+
+                <span>
+                  {new Date(achievement.date).toLocaleDateString('id-ID')}
+                </span>
+
               </div>
-            ))}
+
+            </div>
+
           </div>
+
         </div>
-      </section>
+      ))}
+
+    </div>
+
+  </div>
+</section>
 
       {/* CTA Section */}
       <section className="py-16 text-white bg-primary-600">

@@ -21,14 +21,15 @@ export interface Teacher {
 }
 
 export interface Achievement {
-  id: number;
-  title: string;
-  description: string;
-  date: string;
-  image?: string;
-  category?: string;
-  created_at: string;
-  updated_at: string;
+  id: number
+  title: string
+  competition: string
+  student_name: string
+  level?: string
+  date: string
+  image?: string
+  created_at?: string
+  updated_at?: string
 }
 
 export interface Facility {

@@ -461,156 +461,200 @@ export const AdminSettings = () => {
     .catch(() => alert("Gagal menyimpan"));
 };
 
-
 return (
-  <div>
-    <h1 className="mb-6 text-3xl font-bold">Pengaturan Website</h1>
+  <div className="max-w-6xl mx-auto">
 
-
-    {/* NAMA KEPALA SEKOLAH */}
-<div className="mb-6">
-  <label className="block mb-2 font-semibold">
-    Nama Kepala Sekolah
-  </label>
-  <input
-    type="text"
-    name="kepala_sekolah_nama"
-    value={formData.kepala_sekolah_nama}
-    onChange={handleChange}
-    className="w-full p-3 border rounded"
-  />
-</div>
-
-{/* FOTO KEPALA SEKOLAH */}
-<div className="mb-6">
-  <label className="block mb-2 font-semibold">
-    Foto Kepala Sekolah
-  </label>
-  <input
-    type="file"
-    name="foto_kepala_sekolah"
-    onChange={(e) => {
-      if (e.target.files) {
-        setFormData({
-          ...formData,
-          foto_kepala_sekolah: e.target.files[0],
-        });
-      }
-    }}
-    className="w-full p-2 border rounded"
-  />
-</div>
-
-
-
-    {/* SAMBUTAN */}
-    <div className="mb-6">
-      <label className="block mb-2 font-semibold">
-        Sambutan Kepala Sekolah
-      </label>
-      <textarea
-        name="sambutan"
-        value={formData.sambutan}
-        onChange={handleChange}
-        className="w-full p-3 border rounded"
-        rows={5}
-      />
+    {/* HEADER */}
+    <div className="mb-8">
+      <h1 className="text-3xl font-bold text-gray-800">
+        Pengaturan Website
+      </h1>
+      <p className="text-gray-500">
+        Kelola informasi utama website sekolah
+      </p>
     </div>
 
-    {/* VISI */}
-    <div className="mb-6">
-      <label className="block mb-2 font-semibold">Visi</label>
-      <textarea
-        name="visi"
-        value={formData.visi}
-        onChange={handleChange}
-        className="w-full p-3 border rounded"
-        rows={4}
-      />
-    </div>
+    {/* CARD */}
+    <div className="p-6 bg-white shadow-md rounded-2xl">
 
-    {/* MISI */}
-    <div className="mb-6">
-      <label className="block mb-2 font-semibold">Misi</label>
-      <textarea
-        name="misi"
-        value={formData.misi}
-        onChange={handleChange}
-        className="w-full p-3 border rounded"
-        rows={4}
-      />
-    </div>
+      {/* ================= KEPALA SEKOLAH ================= */}
+      <h2 className="mb-4 text-xl font-semibold text-gray-800">
+        Kepala Sekolah
+      </h2>
 
-    {/* INFORMASI UMUM */}
-    <h2 className="mt-8 mb-4 text-2xl font-bold">
-      Informasi Umum Sekolah
-    </h2>
+      <div className="grid gap-6 md:grid-cols-2">
 
-    <div className="grid gap-4 md:grid-cols-2">
+        {/* NAMA */}
+        <div>
+          <label className="block mb-2 text-sm font-semibold text-gray-700">
+            Nama Kepala Sekolah
+          </label>
+          <input
+            type="text"
+            name="kepala_sekolah_nama"
+            value={formData.kepala_sekolah_nama}
+            onChange={handleChange}
+            className="w-full px-4 py-3 transition border rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500"
+            placeholder="Masukkan nama kepala sekolah"
+          />
+        </div>
 
-      <div>
-        <label className="block mb-1 font-medium">NPSN</label>
-        <input
-          type="text"
-          name="npsn"
-          value={formData.npsn}
+        {/* FOTO */}
+        <div>
+          <label className="block mb-2 text-sm font-semibold text-gray-700">
+            Foto Kepala Sekolah
+          </label>
+
+          <input
+            type="file"
+            name="foto_kepala_sekolah"
+            onChange={(e) => {
+              if (e.target.files) {
+                setFormData({
+                  ...formData,
+                  foto_kepala_sekolah: e.target.files[0],
+                });
+              }
+            }}
+            className="w-full px-3 py-2 border rounded-lg"
+          />
+        </div>
+
+      </div>
+
+      {/* ================= SAMBUTAN ================= */}
+      <div className="mt-8">
+        <label className="block mb-2 text-sm font-semibold text-gray-700">
+          Sambutan Kepala Sekolah
+        </label>
+        <textarea
+          name="sambutan"
+          value={formData.sambutan}
           onChange={handleChange}
-          className="w-full p-2 border rounded"
+          rows={5}
+          className="w-full px-4 py-3 transition border rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500"
         />
       </div>
 
-      <div>
-        <label className="block mb-1 font-medium">Status</label>
-        <input
-          type="text"
-          name="status"
-          value={formData.status}
+      {/* ================= VISI MISI ================= */}
+      <div className="grid gap-6 mt-8 md:grid-cols-2">
+
+        {/* VISI */}
+        <div>
+          <label className="block mb-2 text-sm font-semibold text-gray-700">
+            Visi
+          </label>
+          <textarea
+            name="visi"
+            value={formData.visi}
+            onChange={handleChange}
+            rows={4}
+            className="w-full px-4 py-3 transition border rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500"
+          />
+        </div>
+
+        {/* MISI */}
+        <div>
+          <label className="block mb-2 text-sm font-semibold text-gray-700">
+            Misi
+          </label>
+          <textarea
+            name="misi"
+            value={formData.misi}
+            onChange={handleChange}
+            rows={4}
+            className="w-full px-4 py-3 transition border rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500"
+          />
+        </div>
+
+      </div>
+
+      {/* ================= INFORMASI SEKOLAH ================= */}
+      <h2 className="mt-10 mb-4 text-xl font-semibold text-gray-800">
+        Informasi Umum Sekolah
+      </h2>
+
+      <div className="grid gap-6 md:grid-cols-2">
+
+        <div>
+          <label className="block mb-2 text-sm font-medium text-gray-700">
+            NPSN
+          </label>
+          <input
+            type="text"
+            name="npsn"
+            value={formData.npsn}
+            onChange={handleChange}
+            className="w-full px-4 py-3 border rounded-lg focus:ring-2 focus:ring-primary-500"
+          />
+        </div>
+
+        <div>
+          <label className="block mb-2 text-sm font-medium text-gray-700">
+            Status
+          </label>
+          <input
+            type="text"
+            name="status"
+            value={formData.status}
+            onChange={handleChange}
+            className="w-full px-4 py-3 border rounded-lg focus:ring-2 focus:ring-primary-500"
+          />
+        </div>
+
+        <div>
+          <label className="block mb-2 text-sm font-medium text-gray-700">
+            Akreditasi
+          </label>
+          <input
+            type="text"
+            name="akreditasi"
+            value={formData.akreditasi}
+            onChange={handleChange}
+            className="w-full px-4 py-3 border rounded-lg focus:ring-2 focus:ring-primary-500"
+          />
+        </div>
+
+        <div>
+          <label className="block mb-2 text-sm font-medium text-gray-700">
+            Tahun Berdiri
+          </label>
+          <input
+            type="text"
+            name="tahun_berdiri"
+            value={formData.tahun_berdiri}
+            onChange={handleChange}
+            className="w-full px-4 py-3 border rounded-lg focus:ring-2 focus:ring-primary-500"
+          />
+        </div>
+
+      </div>
+
+      {/* ALAMAT */}
+      <div className="mt-6">
+        <label className="block mb-2 text-sm font-medium text-gray-700">
+          Alamat Sekolah
+        </label>
+        <textarea
+          name="alamat"
+          value={formData.alamat}
           onChange={handleChange}
-          className="w-full p-2 border rounded"
+          rows={3}
+          className="w-full px-4 py-3 border rounded-lg focus:ring-2 focus:ring-primary-500"
         />
       </div>
 
-      <div>
-        <label className="block mb-1 font-medium">Akreditasi</label>
-        <input
-          type="text"
-          name="akreditasi"
-          value={formData.akreditasi}
-          onChange={handleChange}
-          className="w-full p-2 border rounded"
-        />
-      </div>
-
-      <div>
-        <label className="block mb-1 font-medium">Tahun Berdiri</label>
-        <input
-          type="text"
-          name="tahun_berdiri"
-          value={formData.tahun_berdiri}
-          onChange={handleChange}
-          className="w-full p-2 border rounded"
-        />
+      {/* BUTTON */}
+      <div className="flex justify-end mt-8">
+        <button
+          onClick={handleSave}
+          className="px-6 py-3 font-semibold text-white transition rounded-lg bg-primary-600 hover:bg-primary-700"
+        >
+          Simpan Pengaturan
+        </button>
       </div>
 
     </div>
-
-    <div className="mt-4">
-      <label className="block mb-1 font-medium">Alamat</label>
-      <textarea
-        name="alamat"
-        value={formData.alamat}
-        onChange={handleChange}
-        className="w-full p-2 border rounded"
-        rows={3}
-      />
-    </div>
-
-    <button
-      onClick={handleSave}
-      className="px-6 py-2 mt-6 text-white bg-blue-600 rounded"
-    >
-      Simpan
-    </button>
   </div>
 );
 
