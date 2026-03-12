@@ -21,8 +21,12 @@ import { NewsPage, FacilitiesPage, GalleryPage } from './pages/PublicPages';
 
 // Admin Pages
 import AdminDashboard from './pages/admin/AdminDashboard';
-import { AdminPosts, AdminTeachers, AdminAchievements, AdminFacilities, AdminGalleries, AdminSettings } from './pages/admin/AdminPages';
+import AdminPosts from './components/Admin/AdminPosts';
+import AdminAchievements from './components/Admin/AdminAchievements';
+import AdminFacilities from './components/Admin/AdminFacilities';
+import AdminSettings from './components/Admin/AdminSettings';
 
+import { AdminTeachers, AdminGalleries } from './pages/admin/AdminPages';
 // User Pages
 import UserDashboard from './pages/user/UserDashboard';
 

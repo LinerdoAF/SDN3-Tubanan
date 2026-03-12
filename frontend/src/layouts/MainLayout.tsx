@@ -9,8 +9,8 @@ interface MainLayoutProps {
 
 const MainLayout = ({ user, onLogout }: MainLayoutProps) => {
   return (
-    <div className="min-h-screen flex flex-col">
-      <Navbar user={user} onLogout={onLogout} />
+    <div className="flex flex-col min-h-screen">
+      <Navbar/>
       <main className="flex-grow">
         <Outlet />
       </main>

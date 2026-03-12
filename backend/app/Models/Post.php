@@ -26,9 +26,9 @@ class Post extends Model
     }
 
     public function category()
-    {
-        return $this->belongsTo(Category::class);
-    }
+{
+    return $this->belongsTo(\App\Models\Category::class);
+}
 
     public function author()
     {

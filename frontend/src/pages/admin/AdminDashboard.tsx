@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { FiUsers, FiFileText, FiAward, FiImage } from 'react-icons/fi';
 import { postsAPI, teachersAPI, achievementsAPI, galleriesAPI } from '../../services/api';
 
@@ -16,18 +17,19 @@ const AdminDashboard = () => {
 
   const loadStats = async () => {
     try {
-      const [posts, teachers, achievements, galleries] = await Promise.all([
-        postsAPI.getAll(),
-        teachersAPI.getAll(),
-        achievementsAPI.getAll(),
-        galleriesAPI.getAll(),
-      ]);
+      const [postsRes, teachersRes, achievementsRes, galleriesRes] =
+        await Promise.all([
+          postsAPI.getAll(),
+          teachersAPI.getAll(),
+          achievementsAPI.getAll(),
+          galleriesAPI.getAll(),
+        ]);
 
       setStats({
-        posts: posts.data.total || posts.data.data?.length || 0,
-        teachers: teachers.data.length,
-        achievements: achievements.data.length,
-        galleries: galleries.data.length,
+        posts: postsRes.data?.length || 0,
+        teachers: teachersRes.data?.length || 0,
+        achievements: achievementsRes.data?.length || 0,
+        galleries: galleriesRes.data?.length || 0,
       });
     } catch (error) {
       console.error('Error loading stats:', error);
@@ -35,35 +37,31 @@ const AdminDashboard = () => {
   };
 
   const statCards = [
-    { 
-      icon: FiFileText, 
-      label: 'Total Postingan', 
+    {
+      icon: FiFileText,
+      label: 'Total Postingan',
       value: stats.posts,
-      color: 'bg-blue-500',
       lightColor: 'bg-blue-100',
       textColor: 'text-blue-600'
     },
-    { 
-      icon: FiUsers, 
-      label: 'Total Guru', 
+    {
+      icon: FiUsers,
+      label: 'Total Guru',
       value: stats.teachers,
-      color: 'bg-green-500',
       lightColor: 'bg-green-100',
       textColor: 'text-green-600'
     },
-    { 
-      icon: FiAward, 
-      label: 'Total Prestasi', 
+    {
+      icon: FiAward,
+      label: 'Total Prestasi',
       value: stats.achievements,
-      color: 'bg-yellow-500',
       lightColor: 'bg-yellow-100',
       textColor: 'text-yellow-600'
     },
-    { 
-      icon: FiImage, 
-      label: 'Total Galeri', 
+    {
+      icon: FiImage,
+      label: 'Total Galeri',
       value: stats.galleries,
-      color: 'bg-purple-500',
       lightColor: 'bg-purple-100',
       textColor: 'text-purple-600'
     },
@@ -72,20 +70,25 @@ const AdminDashboard = () => {
   return (
     <div>
       <div className="mb-8">
-        <h1 className="text-3xl font-bold text-gray-800 mb-2">Dashboard</h1>
-        <p className="text-gray-600">Selamat datang di panel admin SD Negeri 3 Tubanan</p>
+        <h1 className="mb-2 text-3xl font-bold text-gray-800">Dashboard</h1>
+        <p className="text-gray-600">
+          Selamat datang di panel admin SD Negeri 3 Tubanan
+        </p>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+      {/* STATISTICS */}
+      <div className="grid grid-cols-1 gap-6 mb-8 md:grid-cols-2 lg:grid-cols-4">
         {statCards.map((card, index) => (
           <div
             key={index}
-            className="bg-white rounded-lg shadow-md p-6 hover:shadow-lg transition-shadow"
+            className="p-6 transition-shadow bg-white rounded-lg shadow-md hover:shadow-lg"
           >
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-gray-600 text-sm mb-1">{card.label}</p>
-                <h3 className="text-3xl font-bold text-gray-800">{card.value}</h3>
+                <p className="mb-1 text-sm text-gray-600">{card.label}</p>
+                <h3 className="text-3xl font-bold text-gray-800">
+                  {card.value}
+                </h3>
               </div>
               <div className={`${card.lightColor} ${card.textColor} p-4 rounded-full`}>
                 <card.icon size={24} />
@@ -95,48 +98,73 @@ const AdminDashboard = () => {
         ))}
       </div>
 
-      <div className="grid lg:grid-cols-2 gap-6">
-        <div className="bg-white rounded-lg shadow-md p-6">
-          <h2 className="text-xl font-bold text-gray-800 mb-4">Quick Actions</h2>
+      <div className="grid gap-6 lg:grid-cols-2">
+        
+        {/* QUICK ACTIONS */}
+        <div className="p-6 bg-white rounded-lg shadow-md">
+          <h2 className="mb-4 text-xl font-bold text-gray-800">
+            Quick Actions
+          </h2>
+
           <div className="space-y-3">
-            <a
-              href="/admin/posts"
-              className="block p-4 bg-primary-50 hover:bg-primary-100 rounded-lg transition-colors"
+            <Link
+              to="/admin/posts"
+              className="block p-4 transition-colors rounded-lg bg-primary-50 hover:bg-primary-100"
             >
-              <h3 className="font-semibold text-gray-800">Kelola Postingan</h3>
-              <p className="text-sm text-gray-600">Tambah, edit, atau hapus postingan berita</p>
-            </a>
-            <a
-              href="/admin/teachers"
-              className="block p-4 bg-green-50 hover:bg-green-100 rounded-lg transition-colors"
+              <h3 className="font-semibold text-gray-800">
+                Kelola Postingan
+              </h3>
+              <p className="text-sm text-gray-600">
+                Tambah, edit, atau hapus postingan berita
+              </p>
+            </Link>
+
+            <Link
+              to="/admin/teachers"
+              className="block p-4 transition-colors rounded-lg bg-green-50 hover:bg-green-100"
             >
-              <h3 className="font-semibold text-gray-800">Kelola Guru</h3>
-              <p className="text-sm text-gray-600">Atur data guru dan tenaga kependidikan</p>
-            </a>
-            <a
-              href="/admin/achievements"
-              className="block p-4 bg-yellow-50 hover:bg-yellow-100 rounded-lg transition-colors"
+              <h3 className="font-semibold text-gray-800">
+                Kelola Guru
+              </h3>
+              <p className="text-sm text-gray-600">
+                Atur data guru dan tenaga kependidikan
+              </p>
+            </Link>
+
+            <Link
+              to="/admin/achievements"
+              className="block p-4 transition-colors rounded-lg bg-yellow-50 hover:bg-yellow-100"
             >
-              <h3 className="font-semibold text-gray-800">Kelola Prestasi</h3>
-              <p className="text-sm text-gray-600">Tambahkan prestasi siswa terbaru</p>
-            </a>
+              <h3 className="font-semibold text-gray-800">
+                Kelola Prestasi
+              </h3>
+              <p className="text-sm text-gray-600">
+                Tambahkan prestasi siswa terbaru
+              </p>
+            </Link>
           </div>
         </div>
 
-        <div className="bg-white rounded-lg shadow-md p-6">
-          <h2 className="text-xl font-bold text-gray-800 mb-4">Informasi Sistem</h2>
+        {/* SYSTEM INFO */}
+        <div className="p-6 bg-white rounded-lg shadow-md">
+          <h2 className="mb-4 text-xl font-bold text-gray-800">
+            Informasi Sistem
+          </h2>
+
           <div className="space-y-4">
-            <div className="flex justify-between items-center py-3 border-b">
+            <div className="flex items-center justify-between py-3 border-b">
               <span className="text-gray-600">Versi Sistem</span>
               <span className="font-semibold text-gray-800">1.0.0</span>
             </div>
-            <div className="flex justify-between items-center py-3 border-b">
+
+            <div className="flex items-center justify-between py-3 border-b">
               <span className="text-gray-600">Status Server</span>
-              <span className="px-3 py-1 bg-green-100 text-green-700 rounded-full text-sm font-semibold">
+              <span className="px-3 py-1 text-sm font-semibold text-green-700 bg-green-100 rounded-full">
                 Online
               </span>
             </div>
-            <div className="flex justify-between items-center py-3">
+
+            <div className="flex items-center justify-between py-3">
               <span className="text-gray-600">Last Update</span>
               <span className="font-semibold text-gray-800">
                 {new Date().toLocaleDateString('id-ID')}
@@ -144,6 +172,7 @@ const AdminDashboard = () => {
             </div>
           </div>
         </div>
+
       </div>
     </div>
   );

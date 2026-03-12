@@ -35,12 +35,13 @@ export const postsAPI = {
     search?: string;
     category?: string;
   }) =>
-    api.get<PaginatedResponse<Post>>('/posts', { params }),
+    api.get<Post[]>('/posts', { params }),
 
   getOne: (id: number) =>
     api.get<Post>(`/posts/${id}`),
 
-  getBySlug: (slug: string) => api.get<Post>(`/posts/slug/${slug}`),
+  getBySlug: (slug: string) =>
+    api.get<Post>(`/posts/slug/${slug}`),
 
   create: (data: FormData) =>
     api.post<Post>('/posts', data, {
@@ -55,7 +56,6 @@ export const postsAPI = {
   delete: (id: number) =>
     api.delete(`/posts/${id}`),
 };
-
 
 
 // Teachers API
@@ -90,16 +90,23 @@ export const achievementsAPI = {
 
 // Facilities API
 export const facilitiesAPI = {
-  getAll: () => api.get<Facility[]>('/facilities'),
-  getOne: (id: number) => api.get<Facility>(`/facilities/${id}`),
-  create: (data: FormData) => api.post<Facility>('/facilities', data, {
-    headers: { 'Content-Type': 'multipart/form-data' }
-  }),
-  update: (id: number, data: FormData) => api.post<Facility>(`/facilities/${id}`, data, {
-    headers: { 'Content-Type': 'multipart/form-data' }
-  }),
-  delete: (id: number) => api.delete(`/facilities/${id}`),
+  getAll: () => api.get("/facilities"),
+
+  getById: (id: number) => api.get(`/facilities/${id}`),
+
+  create: (data: FormData) =>
+    api.post("/facilities", data, {
+      headers: { "Content-Type": "multipart/form-data" }
+    }),
+
+  update: (id: number, data: FormData) =>
+    api.post(`/facilities/${id}`, data, {
+      headers: { "Content-Type": "multipart/form-data" }
+    }),
+
+  delete: (id: number) => api.delete(`/facilities/${id}`)
 };
+
 
 // Galleries API
 export const galleriesAPI = {

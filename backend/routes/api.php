@@ -7,8 +7,12 @@ use App\Http\Controllers\SettingController;
 use App\Http\Controllers\PostController;
 use App\Http\Controllers\AchievementController;
 use App\Http\Controllers\CategoryController;
+use App\Http\Controllers\FacilityController;
 use Illuminate\Http\Request;
 use App\Models\Category;
+use App\Http\Controllers\TeacherController;
+use App\Http\Controllers\GalleryController;
+
 
 Route::post('/login', [AuthController::class, 'login']);
 Route::middleware('auth:sanctum')->get('/me', function (Request $request) {
@@ -25,7 +29,9 @@ Route::post('/settings', [SettingController::class, 'update']);
 Route::apiResource('categories', CategoryController::class);
 
 
-Route::get('/categories', function () {
-    return Category::all();
-});
+Route::apiResource('facilities', FacilityController::class);
 
+
+
+Route::apiResource('teachers', TeacherController::class);
+Route::apiResource('galleries', GalleryController::class);

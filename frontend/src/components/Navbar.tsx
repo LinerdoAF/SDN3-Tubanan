@@ -11,7 +11,7 @@ const Navbar = () => {
   useEffect(() => {
   window.scrollTo({
     top: 0,
-    behavior: "smooth", // bisa ganti "auto" kalau mau tanpa animasi
+    behavior: "smooth", 
   });
 }, [location.pathname]);
 
