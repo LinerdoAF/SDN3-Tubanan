@@ -6,16 +6,20 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     */
-    public function up(): void
+   public function up(): void
 {
     Schema::create('settings', function (Blueprint $table) {
         $table->id();
         $table->text('sambutan')->nullable();
         $table->text('visi')->nullable();
         $table->text('misi')->nullable();
+        $table->string('npsn')->nullable();
+        $table->string('status')->nullable();
+        $table->string('akreditasi')->nullable();
+        $table->string('tahun_berdiri')->nullable();
+        $table->text('alamat')->nullable();
+        $table->string('kepala_sekolah_nama')->nullable();
+        $table->string('foto_kepala_sekolah')->nullable();
         $table->timestamps();
     });
 }

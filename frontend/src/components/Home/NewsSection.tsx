@@ -101,9 +101,16 @@ const NewsSection = ({ posts }: NewsSectionProps) => {
 
                   <div className="flex flex-col flex-1 p-6">
 
-                    <h3 className="mb-3 text-xl font-semibold text-gray-900 line-clamp-2">
+                    <h3 className="mb-2 text-xl font-semibold text-gray-900 line-clamp-2">
                       {post.title}
                     </h3>
+
+                    {/* 🔥 FIX FINAL: pakai event_date */}
+                    <p className="mb-3 text-sm text-gray-500">
+                      {post.event_date
+                        ? new Date(post.event_date).toLocaleDateString("id-ID")
+                        : ""}
+                    </p>
 
                     <p className="flex-1 text-gray-600 line-clamp-3">
                       {post.content}

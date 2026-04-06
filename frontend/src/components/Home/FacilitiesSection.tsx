@@ -78,21 +78,7 @@ const FacilitiesSection = () => {
 
               </div>
 
-              {/* CONTENT */}
-              <div className="p-6">
-
-                <p className="mb-4 text-sm leading-relaxed text-gray-600">
-                  {facility.description.substring(0, 120)}...
-                </p>
-
-                <Link
-                  to={`/fasilitas/${facility.id}`}
-                  className="inline-block font-semibold transition text-primary-600 hover:text-primary-800"
-                >
-                  Lihat Selengkapnya →
-                </Link>
-
-              </div>
+             
 
             </div>
           ))}

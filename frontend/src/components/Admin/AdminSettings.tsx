@@ -12,6 +12,7 @@ const AdminSettings = () => {
     tahun_berdiri: "",
     alamat: "",
     kepala_sekolah_nama: "",
+    total_students: "", // ✅ TAMBAHAN
     foto_kepala_sekolah: null as File | null,
   });
 
@@ -30,6 +31,7 @@ const AdminSettings = () => {
             tahun_berdiri: res.data.tahun_berdiri || "",
             alamat: res.data.alamat || "",
             kepala_sekolah_nama: res.data.kepala_sekolah_nama || "",
+            total_students: res.data.total_students || "", // ✅ LOAD DATA
             foto_kepala_sekolah: null,
           });
         }
@@ -58,6 +60,9 @@ const AdminSettings = () => {
     data.append("tahun_berdiri", formData.tahun_berdiri);
     data.append("alamat", formData.alamat);
     data.append("kepala_sekolah_nama", formData.kepala_sekolah_nama);
+
+    // ✅ TAMBAHAN
+    data.append("total_students", formData.total_students || "0");
 
     if (formData.foto_kepala_sekolah) {
       data.append("foto_kepala_sekolah", formData.foto_kepala_sekolah);
@@ -211,6 +216,16 @@ const AdminSettings = () => {
             value={formData.tahun_berdiri}
             onChange={handleChange}
             placeholder="Tahun Berdiri"
+            className="w-full px-4 py-3 border rounded-lg"
+          />
+
+          {/* ✅ INPUT JUMLAH SISWA */}
+          <input
+            type="number"
+            name="total_students"
+            value={formData.total_students}
+            onChange={handleChange}
+            placeholder="Jumlah Siswa"
             className="w-full px-4 py-3 border rounded-lg"
           />
         </div>

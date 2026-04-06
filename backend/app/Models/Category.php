@@ -7,8 +7,10 @@ use App\Models\Post;
 
 class Category extends Model
 {
+   protected $fillable = ['name', 'slug'];
+
     public function posts()
-{
-    return $this->hasMany(Post::class);
-}
+    {
+        return $this->hasMany(Post::class);
+    }
 }

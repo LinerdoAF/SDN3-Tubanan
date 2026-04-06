@@ -10,7 +10,7 @@ use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\FacilityController;
 use Illuminate\Http\Request;
 use App\Models\Category;
-use App\Http\Controllers\TeacherController;
+use App\Http\Controllers\Api\GuruController;
 use App\Http\Controllers\GalleryController;
 
 
@@ -32,6 +32,10 @@ Route::apiResource('categories', CategoryController::class);
 Route::apiResource('facilities', FacilityController::class);
 
 
-
-Route::apiResource('teachers', TeacherController::class);
 Route::apiResource('galleries', GalleryController::class);
+
+Route::get('/gallery', [GalleryController::class, 'index']);
+Route::post('/gallery', [GalleryController::class, 'store']);
+
+
+Route::apiResource('gurus', GuruController::class);

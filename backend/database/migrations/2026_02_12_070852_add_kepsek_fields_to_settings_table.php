@@ -6,15 +6,10 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     */
+
     public function up()
 {
-    Schema::table('settings', function (Blueprint $table) {
-        $table->string('kepala_sekolah_nama')->nullable();
-        $table->string('foto_kepala_sekolah')->nullable();
-    });
+    // kosong
 }
 
 

@@ -26,18 +26,3 @@ const AdminPages = () => {
 };
 
 export default AdminPages;
-
-
-/* ================================
-   ADMIN TEACHERS
-================================ */
-export const AdminTeachers = () => {
-  return <div>Halaman Kelola Guru</div>;
-};
-
-/* ================================
-   ADMIN GALLERIES
-================================ */
-export const AdminGalleries = () => {
-  return <div>Halaman Kelola Galeri</div>;
-};

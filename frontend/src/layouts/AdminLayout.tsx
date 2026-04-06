@@ -36,8 +36,7 @@ const AdminLayout = ({ user, onLogout }: AdminLayoutProps) => {
   const menuItems = [
     { icon: FiHome, label: 'Dashboard', path: '/admin' },
     { icon: FiFileText, label: 'Postingan', path: '/admin/posts' },
-    { icon: FiUsers, label: 'Guru', path: '/admin/teachers' },
-    { icon: FiAward, label: 'Prestasi', path: '/admin/achievements' },
+    { icon: FiUsers, label: 'Guru', path: '/admin/guru' },
     { icon: FiBookOpen, label: 'Fasilitas', path: '/admin/facilities' },
     { icon: FiImage, label: 'Galeri', path: '/admin/galleries' },
     { icon: FiSettings, label: 'Pengaturan', path: '/admin/settings' },
@@ -46,45 +45,53 @@ const AdminLayout = ({ user, onLogout }: AdminLayoutProps) => {
   return (
     <div className="min-h-screen bg-gray-100">
       {/* Top Bar */}
-      <div className="bg-white shadow-md fixed top-0 left-0 right-0 z-30">
-        <div className="flex items-center justify-between h-16 px-4">
-          <div className="flex items-center space-x-4">
-            <button
-              onClick={() => setSidebarOpen(!sidebarOpen)}
-              className="lg:hidden text-gray-600 hover:text-gray-800"
-            >
-              <FiMenu size={24} />
-            </button>
-            <div className="flex items-center space-x-3">
-              <div className="w-10 h-10 bg-primary-500 rounded-full flex items-center justify-center text-white font-bold">
-                SD
-              </div>
-              <div>
-                <h1 className="font-bold text-gray-800">Admin Panel</h1>
-                <p className="text-xs text-gray-600">SD Negeri 3 Tubanan</p>
-              </div>
-            </div>
-          </div>
+<div className="fixed top-0 left-0 right-0 z-30 bg-white border-b border-gray-200 backdrop-blur supports-[backdrop-filter]:bg-white/80">
+  <div className="flex items-center justify-between h-16 px-4 mx-auto max-w-7xl">
 
-          <div className="flex items-center space-x-4">
-            <Link to="/" className="text-gray-600 hover:text-gray-800 hidden sm:block">
-              Lihat Website
-            </Link>
-            <div className="flex items-center space-x-2">
-              <div className="text-right hidden sm:block">
-                <p className="text-sm font-semibold text-gray-800">{user?.name}</p>
-                <p className="text-xs text-gray-600">{user?.role}</p>
-              </div>
-              <button
-                onClick={handleLogout}
-                className="p-2 text-red-600 hover:bg-red-50 rounded-lg"
-              >
-                <FiLogOut size={20} />
-              </button>
-            </div>
-          </div>
+    {/* LEFT */}
+    <div className="flex items-center gap-3">
+      <button
+        onClick={() => setSidebarOpen(!sidebarOpen)}
+        className="p-2 text-gray-600 rounded-lg lg:hidden hover:bg-gray-100"
+      >
+        <FiMenu size={22} />
+      </button>
+
+      <div className="flex items-center gap-3">
+        <div className="hidden leading-tight sm:block">
+          <h1 className="text-sm font-semibold text-gray-800">
+            Admin Panel
+          </h1>
+          <p className="text-xs text-gray-500">
+            SD Negeri 3 Tubanan
+          </p>
         </div>
       </div>
+    </div>
+
+   {/* RIGHT */}
+    <div className="flex items-center gap-3">
+
+      <div className="flex items-center gap-2 px-3 py-1.5 bg-gray-50 rounded-lg">
+        <div className="text-right">
+          <span className="inline-block px-2 py-0.5 text-xs font-medium text-green-700 bg-green-100 rounded-full capitalize">
+            {user?.role}
+          </span>
+        </div>
+      </div>
+
+      <Link
+        to="/"
+        className="flex items-center gap-2 px-3 py-2 text-sm font-medium text-gray-600 transition rounded-lg hover:bg-gray-100 hover:text-gray-800"
+      >
+        <span className="hidden sm:inline">Kembali Website</span>
+        <FiLogOut size={16} />
+      </Link>
+
+
+    </div>
+  </div>
+</div>
 
       {/* Sidebar */}
       <aside
@@ -117,13 +124,13 @@ const AdminLayout = ({ user, onLogout }: AdminLayoutProps) => {
       {/* Overlay */}
       {sidebarOpen && (
         <div
-          className="fixed inset-0 bg-black bg-opacity-50 z-10 lg:hidden"
+          className="fixed inset-0 z-10 bg-black bg-opacity-50 lg:hidden"
           onClick={() => setSidebarOpen(false)}
         />
       )}
 
       {/* Main Content */}
-      <main className="pt-16 lg:pl-64 min-h-screen">
+      <main className="min-h-screen pt-16 lg:pl-64">
         <div className="p-6">
           <Outlet />
         </div>

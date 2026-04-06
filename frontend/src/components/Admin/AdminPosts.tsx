@@ -26,12 +26,22 @@ const AdminPosts = () => {
   const handleDelete = async (id: number) => {
     try {
       await axios.delete(`http://127.0.0.1:8000/api/posts/${id}`);
-
       toast.success("Postingan berhasil dihapus");
       fetchPosts();
     } catch {
       toast.error("Gagal menghapus postingan");
     }
+  };
+
+  // 🔥 helper format tanggal
+  const formatDate = (date: string) => {
+    if (!date) return "-";
+
+    return new Date(date).toLocaleDateString("id-ID", {
+      day: "numeric",
+      month: "long",
+      year: "numeric",
+    });
   };
 
   return (
@@ -52,7 +62,7 @@ const AdminPosts = () => {
           <thead className="bg-gray-100">
             <tr>
               <th className="p-4 text-left">Judul</th>
-              <th className="p-4 text-left">Tanggal</th>
+              <th className="p-4 text-left">Tanggal Kegiatan</th>
               <th className="p-4 text-left">Aksi</th>
             </tr>
           </thead>
@@ -62,8 +72,9 @@ const AdminPosts = () => {
               <tr key={post.id} className="border-t">
                 <td className="p-4">{post.title}</td>
 
+                {/* 🔥 pakai event_date */}
                 <td className="p-4">
-                  {new Date(post.created_at).toLocaleDateString("id-ID")}
+                  {formatDate(post.event_date)}
                 </td>
 
                 <td className="p-4 space-x-4">

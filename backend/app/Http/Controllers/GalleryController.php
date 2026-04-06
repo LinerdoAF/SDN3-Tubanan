@@ -2,47 +2,46 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Controllers\Controller;
+use App\Models\Gallery;
 use Illuminate\Http\Request;
-
+use Illuminate\Support\Facades\Storage; 
 class GalleryController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
     public function index()
     {
-        //
+        return response()->json(Gallery::latest()->get());
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
     public function store(Request $request)
     {
-        //
+        $request->validate([
+            'image' => 'required|image|mimes:jpg,jpeg,png|max:2048'
+        ]);
+
+        $file = $request->file('image');
+        $path = $file->store('gallery', 'public');
+
+        $gallery = Gallery::create([
+            'title' => $request->title,
+            'image' => $path
+        ]);
+
+        return response()->json($gallery);
     }
 
-    /**
-     * Display the specified resource.
-     */
-    public function show(string $id)
-    {
-        //
-    }
+    public function destroy($id)
+{
+    $gallery = Gallery::findOrFail($id);
 
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, string $id)
-    {
-        //
-    }
+    
+   Storage::disk('public')->delete($gallery->image);
 
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(string $id)
-    {
-        //
-    }
+  
+    $gallery->delete();
+
+    return response()->json([
+        'message' => 'deleted'
+    ]);
+}
 }

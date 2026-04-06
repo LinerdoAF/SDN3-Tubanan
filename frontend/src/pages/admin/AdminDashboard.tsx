@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { FiUsers, FiFileText, FiAward, FiImage } from 'react-icons/fi';
-import { postsAPI, teachersAPI, achievementsAPI, galleriesAPI } from '../../services/api';
+import { postsAPI, teachersAPI, galleriesAPI } from '../../services/api';
 
 const AdminDashboard = () => {
   const [stats, setStats] = useState({
@@ -17,19 +17,40 @@ const AdminDashboard = () => {
 
   const loadStats = async () => {
     try {
-      const [postsRes, teachersRes, achievementsRes, galleriesRes] =
+      const [postsRes, teachersRes, galleriesRes] =
         await Promise.all([
           postsAPI.getAll(),
           teachersAPI.getAll(),
-          achievementsAPI.getAll(),
           galleriesAPI.getAll(),
         ]);
 
+      // ✅ FIX: support semua bentuk response API
+      const postsData = postsRes.data?.data || postsRes.data || [];
+
+      // ✅ FIX: anti error + fleksibel
+      const achievementsCount = postsData.filter((post: any) => {
+        const type = String(post.type || '').toLowerCase();
+        const category = String(post.category || '').toLowerCase();
+        const title = String(post.title || '').toLowerCase();
+
+        return (
+          type.includes('prestasi') ||
+          category.includes('prestasi') ||
+          title.includes('juara')
+        );
+      }).length;
+
       setStats({
-        posts: postsRes.data?.length || 0,
-        teachers: teachersRes.data?.length || 0,
-        achievements: achievementsRes.data?.length || 0,
-        galleries: galleriesRes.data?.length || 0,
+        posts: postsData.length,
+        teachers:
+          teachersRes.data?.data?.length ||
+          teachersRes.data?.length ||
+          0,
+        achievements: achievementsCount,
+        galleries:
+          galleriesRes.data?.data?.length ||
+          galleriesRes.data?.length ||
+          0,
       });
     } catch (error) {
       console.error('Error loading stats:', error);
@@ -115,7 +136,7 @@ const AdminDashboard = () => {
                 Kelola Postingan
               </h3>
               <p className="text-sm text-gray-600">
-                Tambah, edit, atau hapus postingan berita
+                Tambah, edit, atau hapus postingan berita & prestasi
               </p>
             </Link>
 
@@ -132,14 +153,14 @@ const AdminDashboard = () => {
             </Link>
 
             <Link
-              to="/admin/achievements"
+              to="/admin/settings"
               className="block p-4 transition-colors rounded-lg bg-yellow-50 hover:bg-yellow-100"
             >
               <h3 className="font-semibold text-gray-800">
-                Kelola Prestasi
+                Kelola Settings
               </h3>
               <p className="text-sm text-gray-600">
-                Tambahkan prestasi siswa terbaru
+                Atur konfigurasi website sekolah
               </p>
             </Link>
           </div>

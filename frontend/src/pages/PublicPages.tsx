@@ -100,7 +100,7 @@ return (
 
           {/* SEARCH */}
           <div className="p-5 shadow-md bg-gradient-to-r from-primary-600 to-primary-400 rounded-xl">
-            <h3 className="mb-3 font-semibold text-white">Cari Berita</h3>
+            <h3 className="mb-3 font-semibold text-white">Cari Artikel</h3>
 
             <input
               type="text"
@@ -194,8 +194,15 @@ return (
                     </span>
                   )}
 
+                  {/* 🔥 SUDAH DIGANTI KE EVENT_DATE */}
                   <p className="mb-2 text-xs text-gray-500 sm:text-sm">
-                    {new Date(post.created_at).toLocaleDateString()}
+                    {post.event_date
+                      ? new Date(post.event_date).toLocaleDateString("id-ID", {
+                          day: "numeric",
+                          month: "long",
+                          year: "numeric",
+                        })
+                      : "-"}
                   </p>
 
                   <h2 className="mb-2 text-lg font-bold transition sm:text-xl hover:text-primary-600">
@@ -242,24 +249,3 @@ return (
   </div>
 );
 }
-
-
-// FacilitiesPage - stub implementation
-export const FacilitiesPage = () => (
-  <div>
-    <section className="py-16 text-white bg-gradient-to-r from-primary-600 to-primary-400">
-      <div className="px-4 mx-auto max-w-7xl"><h1 className="text-4xl font-bold">Fasilitas</h1></div>
-    </section>
-    <section className="py-16"><div className="px-4 mx-auto max-w-7xl"><p>Halaman fasilitas dalam pengembangan</p></div></section>
-  </div>
-);
-
-// GalleryPage - stub implementation
-export const GalleryPage = () => (
-  <div>
-    <section className="py-16 text-white bg-gradient-to-r from-primary-600 to-primary-400">
-      <div className="px-4 mx-auto max-w-7xl"><h1 className="text-4xl font-bold">Galeri</h1></div>
-    </section>
-    <section className="py-16"><div className="px-4 mx-auto max-w-7xl"><p>Halaman galeri dalam pengembangan</p></div></section>
-  </div>
-);

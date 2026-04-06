@@ -10,26 +10,20 @@ export interface User {
 
 export interface Teacher {
   id: number;
-  name: string;
-  nip: string;
-  position: string;
-  education: string;
-  photo?: string;
-  description?: string;
-  created_at: string;
-  updated_at: string;
+  nama: string;
+  image: string | null;
 }
 
 export interface Achievement {
-  id: number
-  title: string
-  competition: string
-  student_name: string
-  level?: string
-  date: string
-  image?: string
-  created_at?: string
-  updated_at?: string
+  id: number;
+  title: string;
+  competition: string;
+  student_name: string;
+  level?: string;
+  date: string;
+  image?: string;
+  created_at?: string;
+  updated_at?: string;
 }
 
 export interface Facility {
@@ -51,10 +45,6 @@ export interface Gallery {
   created_at: string;
   updated_at: string;
 }
-
-/* ===============================
-   UPDATED SETTING (SINGLE OBJECT)
-   =============================== */
 
 export interface Setting {
   id: number;
@@ -100,10 +90,14 @@ export interface Post {
   content: string;
   excerpt?: string;
   image?: string;
+
+  // 🔥 TAMBAHAN (INI YANG FIX ERROR KAMU)
+  event_date?: string;
+
   created_at: string;
   updated_at: string;
   category_id: number;
-  category?: Category; 
+  category?: Category;
 }
 
 export interface PaginatedResponse<T> {

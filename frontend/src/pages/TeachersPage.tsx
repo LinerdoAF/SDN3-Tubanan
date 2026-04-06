@@ -1,22 +1,28 @@
-import { useEffect, useState } from 'react';
-import { teachersAPI } from '../services/api';
-import type { Teacher } from '../types';
-import { FiUser } from 'react-icons/fi';
+import { useEffect, useState } from "react";
+import { teachersAPI, settingsAPI } from "../services/api";
+import type { Teacher } from "../types";
+import { FiUser } from "react-icons/fi";
 
 const TeachersPage = () => {
   const [teachers, setTeachers] = useState<Teacher[]>([]);
+  const [settings, setSettings] = useState<any>(null);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    loadTeachers();
+    loadData();
   }, []);
 
-  const loadTeachers = async () => {
+  const loadData = async () => {
     try {
-      const response = await teachersAPI.getAll();
-      setTeachers(response.data);
+      const [teachersRes, settingsRes] = await Promise.all([
+        teachersAPI.getAll(),
+        settingsAPI.get(),
+      ]);
+
+      setTeachers(teachersRes.data);
+      setSettings(settingsRes.data);
     } catch (error) {
-      console.error('Error loading teachers:', error);
+      console.error("Error loading data:", error);
     } finally {
       setLoading(false);
     }
@@ -24,73 +30,103 @@ const TeachersPage = () => {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center">
+      <div className="flex items-center justify-center min-h-screen">
         <div className="text-center">
-          <div className="w-16 h-16 border-4 border-primary-500 border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
-          <p className="text-gray-600">Memuat...</p>
+          <div className="w-12 h-12 mx-auto mb-4 border-4 border-blue-500 rounded-full border-t-transparent animate-spin"></div>
+          <p className="text-gray-500">Memuat data...</p>
         </div>
       </div>
     );
   }
 
   return (
-    <div>
-      {/* Hero */}
-      <section className="bg-gradient-to-r from-primary-600 to-primary-400 text-white py-16">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h1 className="text-4xl font-bold mb-4">Guru & Tenaga Kependidikan</h1>
-          <p className="text-xl text-primary-100">
-            Tim pengajar profesional dan berdedikasi
+    <div className="min-h-screen bg-gray-50">
+      {/* HERO */}
+      <section className="text-white py-28 bg-gradient-to-r from-blue-600 to-indigo-500">
+        <div className="max-w-6xl px-4 mx-auto text-center">
+          <h1 className="mb-2 text-3xl font-bold md:text-4xl">
+            Guru & Tenaga Pengajar
+          </h1>
+          <p className="text-blue-100">
+            Tim profesional yang mendidik generasi masa depan
           </p>
         </div>
       </section>
 
-      {/* Teachers Grid */}
-      <section className="py-16">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-            {teachers.map((teacher) => (
-              <div
-                key={teacher.id}
-                className="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-xl transition-shadow"
-              >
-                <div className="aspect-w-3 aspect-h-4 bg-gray-100">
-                  {teacher.photo ? (
+      {/* KEPALA SEKOLAH (SAMA PERSIS STYLE GURU) */}
+      {settings && (
+        <section className="py-14">
+          <div className="max-w-6xl px-4 mx-auto">
+            <div className="flex justify-center">
+              <div className="transition duration-300 bg-white shadow-sm rounded-xl hover:shadow-lg group">
+                <div className="overflow-hidden rounded-t-xl">
+                  {settings?.foto_kepala_sekolah ? (
                     <img
-                      src={`/storage/${teacher.photo}`}
-                      alt={teacher.name}
-                      className="w-full h-64 object-cover"
+                      src={`http://127.0.0.1:8000/storage/${settings.foto_kepala_sekolah}`}
+                      alt={settings.kepala_sekolah_nama}
+                      className="object-cover w-full h-48 transition duration-300 group-hover:scale-105"
                     />
                   ) : (
-                    <div className="w-full h-64 flex items-center justify-center bg-gradient-to-br from-primary-100 to-primary-200">
-                      <FiUser size={64} className="text-primary-500" />
+                    <div className="flex items-center justify-center w-full h-48 bg-gray-100">
+                      <FiUser size={50} className="text-gray-400" />
                     </div>
                   )}
                 </div>
-                <div className="p-6">
-                  <h3 className="text-xl font-bold text-gray-800 mb-1">
-                    {teacher.name}
+
+                <div className="p-3 text-center">
+                  <h3 className="text-sm font-semibold text-gray-800 md:text-base">
+                    {settings.kepala_sekolah_nama}
                   </h3>
-                  <p className="text-primary-600 font-semibold mb-2">
-                    {teacher.position}
+                  <p className="text-xs text-gray-500">
+                    Kepala Sekolah
                   </p>
-                  <div className="space-y-1 text-sm text-gray-600">
-                    <p>NIP: {teacher.nip}</p>
-                    <p>Pendidikan: {teacher.education}</p>
-                  </div>
-                  {teacher.description && (
-                    <p className="mt-4 text-sm text-gray-700 line-clamp-3">
-                      {teacher.description}
-                    </p>
+                </div>
+              </div>
+            </div>
+
+            {/* GARIS */}
+            <div className="w-24 h-1 mx-auto mt-8 bg-blue-500 rounded-full"></div>
+          </div>
+        </section>
+      )}
+
+      {/* GRID GURU */}
+      <section className="py-14">
+        <div className="max-w-6xl px-4 mx-auto">
+          <div className="grid grid-cols-2 gap-6 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
+            {teachers.map((teacher) => (
+              <div
+                key={teacher.id}
+                className="transition duration-300 bg-white shadow-sm rounded-xl hover:shadow-lg group"
+              >
+                <div className="overflow-hidden rounded-t-xl">
+                  {teacher.image ? (
+                    <img
+                      src={`http://127.0.0.1:8000/storage/${teacher.image}`}
+                      alt={teacher.nama}
+                      className="object-cover w-full h-48 transition duration-300 group-hover:scale-105"
+                    />
+                  ) : (
+                    <div className="flex items-center justify-center w-full h-48 bg-gray-100">
+                      <FiUser size={50} className="text-gray-400" />
+                    </div>
                   )}
+                </div>
+
+                <div className="p-3 text-center">
+                  <h3 className="text-sm font-semibold text-gray-800 md:text-base">
+                    {teacher.nama}
+                  </h3>
                 </div>
               </div>
             ))}
           </div>
 
           {teachers.length === 0 && (
-            <div className="text-center py-12">
-              <p className="text-gray-600">Belum ada data guru yang ditampilkan.</p>
+            <div className="py-10 text-center">
+              <p className="text-gray-500">
+                Belum ada data guru yang ditampilkan.
+              </p>
             </div>
           )}
         </div>

@@ -60,15 +60,22 @@ export const postsAPI = {
 
 // Teachers API
 export const teachersAPI = {
-  getAll: () => api.get<Teacher[]>('/teachers'),
-  getOne: (id: number) => api.get<Teacher>(`/teachers/${id}`),
-  create: (data: FormData) => api.post<Teacher>('/teachers', data, {
-    headers: { 'Content-Type': 'multipart/form-data' }
-  }),
-  update: (id: number, data: FormData) => api.post<Teacher>(`/teachers/${id}`, data, {
-    headers: { 'Content-Type': 'multipart/form-data' }
-  }),
-  delete: (id: number) => api.delete(`/teachers/${id}`),
+  getAll: () => api.get<Teacher[]>('/gurus'),
+
+  getOne: (id: number) => api.get<Teacher>(`/gurus/${id}`),
+
+  create: (data: FormData) =>
+    api.post<Teacher>('/gurus', data, {
+      headers: { 'Content-Type': 'multipart/form-data' }
+    }),
+
+  // ✅ FIX DISINI
+  update: (id: number, data: FormData) =>
+    api.post<Teacher>(`/gurus/${id}?_method=PUT`, data, {
+      headers: { 'Content-Type': 'multipart/form-data' }
+    }),
+
+  delete: (id: number) => api.delete(`/gurus/${id}`),
 };
 
 // Achievements API

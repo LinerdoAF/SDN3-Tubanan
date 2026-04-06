@@ -16,8 +16,9 @@ import HomePage from './pages/HomePage';
 import LoginPage from './pages/admin/LoginPage';
 import ProfilePage from './pages/ProfilePage';
 import TeachersPage from './pages/TeachersPage';
-import AchievementsPage from './pages/AchievementsPage';
-import { NewsPage, FacilitiesPage, GalleryPage } from './pages/PublicPages';
+import FacilitiesPage from "./pages/FacilitiesPage";
+import GalleryPage from "./pages/GalleryPage";
+import { NewsPage,  } from './pages/PublicPages';
 
 // Admin Pages
 import AdminDashboard from './pages/admin/AdminDashboard';
@@ -25,8 +26,9 @@ import AdminPosts from './components/Admin/AdminPosts';
 import AdminAchievements from './components/Admin/AdminAchievements';
 import AdminFacilities from './components/Admin/AdminFacilities';
 import AdminSettings from './components/Admin/AdminSettings';
+import AdminGalleries from "./components/Admin/AdminGalleries";
 
-import { AdminTeachers, AdminGalleries } from './pages/admin/AdminPages';
+import AdminGurus from './pages/admin/AdminGurus';
 // User Pages
 import UserDashboard from './pages/user/UserDashboard';
 
@@ -82,13 +84,12 @@ function App() {
           <Route index element={<HomePage />} />
           <Route path="profil" element={<ProfilePage />} />
           <Route path="guru" element={<TeachersPage />} />
-          <Route path="prestasi" element={<AchievementsPage />} />
 
           <Route path="berita" element={<NewsPage />} />
           <Route path="berita/:slug" element={<NewsDetailPage />} />
 
-          <Route path="fasilitas" element={<FacilitiesPage />} />
-          <Route path="galeri" element={<GalleryPage />} />
+          <Route path="/fasilitas" element={<FacilitiesPage />} />
+          <Route path="/galeri" element={<GalleryPage />} />
         </Route>
 
         {/* Auth Routes */}
@@ -118,7 +119,7 @@ function App() {
           <Route path="posts" element={<AdminPosts />} />
           <Route path="posts/create" element={<AdminPostCreate />} />
           <Route path="posts/edit/:id" element={<AdminEditPost />} />
-          <Route path="teachers" element={<AdminTeachers />} />
+          <Route path="guru" element={<AdminGurus />} />
           <Route path="achievements" element={<AdminAchievements />} />
           <Route path="facilities" element={<AdminFacilities />} />
           <Route path="galleries" element={<AdminGalleries />} />
