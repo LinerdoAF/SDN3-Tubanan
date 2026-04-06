@@ -16,10 +16,8 @@ useEffect(() => {
   const fetchPosts = async () => {
     try {
       const res = await postsAPI.getAll();
-      const data = res.data.data || res.data;
+      const data = res.data;
       setPosts(data);
-
-      // Ambil category unik
       const uniqueCategories = [
         "Semua",
         ...Array.from(

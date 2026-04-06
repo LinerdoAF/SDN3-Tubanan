@@ -14,10 +14,7 @@ class Post extends Model
     'slug',
     'image',
     'category_id',
-
-    // 🔥 INI YANG KURANG
     'event_date',
-
     'juara',
     'perlombaan',
     'tingkat',
